@@ -1,0 +1,14 @@
+{% extends "quiz/base.html" %}{% block title %}Dashboard | Quiz & Learn{% endblock %}
+{% block content %}<main class="page-wrap">
+ <div class="mb-4"><div class="eyebrow">YOUR SPACE</div><h1 class="display-5 mt-2">Hello, {{ request.user.first_name|default:request.user.username }}.</h1><p class="muted">A quick look at your learning activity.</p></div>
+ <div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat-card"><div class="muted small">Completed quizzes</div><div class="stat-number">{{ completed_count }}</div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="muted small">Average score</div><div class="stat-number">{{ average_score }}%</div></div></div>
+  <div class="col-md-4"><div class="stat-card"><div class="muted small">Available quizzes</div><div class="stat-number">{{ available_quizzes }}</div></div></div>
+ </div>
+ <div class="surface mb-4"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><div class="eyebrow">READY WHEN YOU ARE</div><h3 class="mb-1">Find your next quiz</h3><p class="muted mb-0">Choose a subject and keep practising.</p></div><a class="btn btn-brand" href="{% url 'quiz_list' %}">Browse quizzes →</a></div></div>
+ <div class="surface"><div class="d-flex justify-content-between align-items-center mb-3"><h4 class="mb-0">Recent attempts</h4><a href="{% url 'quiz_list' %}" class="small" style="color:var(--burgundy)">All quizzes</a></div>
+ {% for attempt in recent_attempts %}<div class="d-flex justify-content-between align-items-center border-top py-3"><div><strong>{{ attempt.quiz.title }}</strong><div class="small muted">{{ attempt.completed_at|date:"d M Y, h:i A" }}</div></div><span class="badge badge-soft">{{ attempt.percentage }}%</span></div>
+ {% empty %}<p class="muted mb-0">No completed quizzes yet. Your first result will appear here.</p>{% endfor %}
+ </div>
+</main>{% endblock %}

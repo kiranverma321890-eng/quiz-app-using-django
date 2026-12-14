@@ -1,0 +1,22 @@
+{% extends "quiz/base.html" %}{% block title %}Quiz & Learn | Home{% endblock %}
+{% block content %}
+<section class="page-wrap py-5">
+ <div class="row align-items-center g-5 py-lg-5">
+  <div class="col-lg-7"><div class="eyebrow mb-3">LEARN · PRACTISE · IMPROVE</div>
+   <h1 class="display-3 fw-bold mb-4">A little practice<br><span style="color:var(--burgundy)">goes a long way.</span></h1>
+   <p class="fs-5 muted mb-4" style="max-width:560px">Short quizzes, clear results and a simple way to keep track of what you are learning. Pick a topic and see what you know.</p>
+   {% if user.is_authenticated %}<a class="btn btn-brand me-2" href="{% url 'quiz_list' %}">Explore quizzes →</a><a class="btn btn-outline-brand" href="{% url 'dashboard' %}">My dashboard</a>
+   {% else %}<a class="btn btn-brand me-2" href="{% url 'register' %}">Get started →</a><a class="btn btn-outline-brand" href="{% url 'login' %}">I have an account</a>{% endif %}
+  </div>
+  <div class="col-lg-5"><div class="surface p-4 p-lg-5" style="background:var(--cream)">
+   <div class="eyebrow mb-3">YOUR NEXT STUDY BREAK</div><div class="display-font display-5 mb-3">One question<br>at a time.</div>
+   <p class="muted mb-4">Choose a subject, answer at your own pace within the timer, and review your result at the end.</p>
+   <div class="d-flex gap-3"><div class="fs-3">✎</div><div><strong>Simple by design</strong><div class="small muted">No clutter. Just useful practice.</div></div></div>
+  </div></div>
+ </div>
+ <div class="row g-3 mt-4">
+  <div class="col-md-4"><div class="surface h-100"><div class="eyebrow mb-2">01 · CHOOSE</div><h5>Pick a topic</h5><p class="muted mb-0">Browse available quizzes by subject and difficulty.</p></div></div>
+  <div class="col-md-4"><div class="surface h-100"><div class="eyebrow mb-2">02 · ATTEMPT</div><h5>Answer questions</h5><p class="muted mb-0">Work through multiple-choice questions with a timer.</p></div></div>
+  <div class="col-md-4"><div class="surface h-100"><div class="eyebrow mb-2">03 · REVIEW</div><h5>Learn from results</h5><p class="muted mb-0">See your score, correct answers and explanations.</p></div></div>
+ </div>
+</section>{% endblock %}

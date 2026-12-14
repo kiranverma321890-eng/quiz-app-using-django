@@ -1,0 +1,6 @@
+{% extends "quiz/base.html" %}{% block title %}Quizzes | Quiz & Learn{% endblock %}
+{% block content %}<main class="page-wrap"><div class="eyebrow">PRACTICE LIBRARY</div><h1 class="display-5 mt-2">Choose a quiz.</h1><p class="muted mb-4">Pick a topic that you want to work on today.</p>
+{% for category in categories %}<section class="mb-5"><h3 class="mb-3">{{ category.name }}</h3>{% if category.description %}<p class="muted">{{ category.description }}</p>{% endif %}<div class="row g-3">
+{% for quiz in category.quizzes.all %}<div class="col-md-6 col-lg-4"><article class="quiz-card"><div class="d-flex justify-content-between mb-3"><span class="badge badge-soft">{{ quiz.difficulty }}</span><span class="small muted">{{ quiz.duration_minutes }} min</span></div><h5>{{ quiz.title }}</h5><p class="muted small">{{ quiz.description|default:"A short knowledge check." }}</p><div class="small muted mb-3">{{ quiz.total_questions }} questions</div><form method="post" action="{% url 'start_quiz' quiz.id %}">{% csrf_token %}<button class="btn btn-brand w-100" type="submit">Start quiz →</button></form></article></div>
+{% empty %}<p class="muted">No quizzes in this category yet.</p>{% endfor %}</div></section>{% empty %}<div class="surface">No categories are available yet. Ask the administrator to add quizzes.</div>{% endfor %}
+</main>{% endblock %}

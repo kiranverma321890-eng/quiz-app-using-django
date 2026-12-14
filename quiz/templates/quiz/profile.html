@@ -1,0 +1,4 @@
+{% extends "quiz/base.html" %}{% block title %}Profile | Quiz & Learn{% endblock %}
+{% block content %}<main class="page-wrap" style="max-width:650px"><div class="surface"><div class="eyebrow">ACCOUNT DETAILS</div><h1 class="display-5 mt-2">Your profile.</h1><p class="muted mb-4">Keep your student details up to date.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="mb-3"><label class="form-label fw-semibold">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+<button class="btn btn-brand">Save changes</button> <a class="btn btn-outline-brand" href="{% url 'dashboard' %}">Cancel</a></form></div></main>{% endblock %}
